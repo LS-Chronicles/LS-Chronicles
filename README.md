@@ -17,21 +17,21 @@ SHA-256 checksums are published in `SHA256SUMS.txt` in every release. Older rele
 
 ## Current version
 
-- **Version:** 0.8.3 (`versionCode 106`)
+- **Version:** 0.8.7 (`versionCode 110`)
 - **Package:** `com.samp.mobile`
 - **Supported ABIs:** `arm64-v8a`, `armeabi-v7a`
 - **Minimum Android:** 8.0 (API 26)
 - **Signing certificate SHA-256:** `60566ec9eba7a6b2388f64780614dfd3bef453f5ddf57241e4f7bc84132e9b74`
 
-### v0.8.3 full APK
+### v0.8.7 full APK
 
-- Size: 786,647,192 bytes
-- SHA-256: `c938abe875fb27fa02f201ae23a9eeb608b61ef15eeeb82e14c30166950dd120`
+- Size: 786,696,344 bytes
+- SHA-256: `f6c1db5f641c3a2a7090adb56be78ac66a1321747dbd7bb530c82f7b3254a048`
 
-### v0.8.3 update APK
+### v0.8.7 update APK
 
-- Size: 58,709,790 bytes
-- SHA-256: `aa9a8c30330df82ffe39814c0d11997049793a964c07f2c80eae205453ee81ea`
+- Size: 58,758,942 bytes
+- SHA-256: `7d6a654471c75874c66bf16711928c2b03951b9b25cc127f7b77149796b8019f`
 
 ### Game cache archive
 
@@ -49,12 +49,12 @@ SHA-256 checksums are published in `SHA256SUMS.txt` in every release. Older rele
 
 An internet connection is required on first launch to verify the latest version.
 
-### Updating from v0.8.2.1 (versionCode 105)
+### Updating from v0.8.2.1 (versionCode 105) or older
 
-Version 105 does not contain the mandatory updater. Install v0.8.3 **once manually**:
+Version 105 does not contain the mandatory updater. Install the latest APK **once manually**:
 
 - The signing key is unchanged, so the APK installs over v0.8.2.1 and preserves existing data and cache.
-- After v0.8.3 is installed, all future updates are automatic and mandatory.
+- Devices on v0.8.3 (versionCode 106) or newer receive new releases automatically through the mandatory launcher update (v0.8.4, v0.8.5, v0.8.6, and v0.8.7 are delivered this way).
 
 ### Mandatory launcher updates
 
@@ -70,6 +70,7 @@ Starting with v0.8.3:
 The lightweight update APK does not embed the game cache. If the cache is missing (for example, after installing the update APK on a clean device), the launcher downloads and verifies `gta_cache.zip` automatically. On mobile data, the large cache download requires confirmation first.
 
 See [`UPDATE-SYSTEM.md`](UPDATE-SYSTEM.md) for architecture, limitations, and release instructions.
+Crash reports go through the first-party relay at `https://ls-chronicles.xyz/api/crash-report`; the Discord webhook is stored only on the server.
 
 ## Features
 
@@ -88,7 +89,7 @@ See [`UPDATE-SYSTEM.md`](UPDATE-SYSTEM.md) for architecture, limitations, and re
 The launcher requests only permissions needed for online play and self-updates: network access, network/wifi state, wake lock, vibration, foreground download service, and `REQUEST_INSTALL_PACKAGES` (required by Android to open the update installer).
 
 - No ads or advertising SDKs
-- No analytics or crash reporting SDKs
+- No third-party analytics or crash-reporting SDKs; crash diagnostics are collected by the app itself and uploaded only after a crash
 - No microphone, contacts, SMS, location, or broad storage permissions
 - HTTPS-only network traffic; cleartext HTTP is disabled
 
